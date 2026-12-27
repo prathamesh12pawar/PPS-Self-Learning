@@ -1,56 +1,68 @@
-#include <stdio.h>  
+#include<stdio.h>  // Header file for input and output functions
 
-int main() {
-    int n = 3;          
-    int rollNo;         
-    char name[50];      
-    float marks;        
+int main() {  // Main function: execution starts here
 
+int n = 3;  // Number of students
+float marks;  // Variable to store student marks
 
-    FILE *file = fopen("class_records.txt", "w");
+FILE *file = fopen("class_records.txt", "w");
+// Opens the file in write mode. Creates the file if it does not exist.
 
-    if (file == NULL) {
-        printf("Error opening file for writing!\n");
-        return 1;       
-    }
+if (file == NULL)  // Checks whether the file opened successfully
+{
+  printf("Error opening file for writing!\n");  // Displays error message
+  return 1;  // Terminates the program if file opening fails
+}
 
-    printf("--- Enter Details for %d Students ---\n", n);
+printf("--- Enter Details for %d Students ---\n", n);
+// Displays the number of students whose details are to be entered
 
-    for (int i = 0; i < n; i++) {
-        printf("\nStudent %d:\n", i + 1);  
+for (int i = 0; i < n; i++)  // Loop repeats 3 times for 3 students
+{
+printf("\nStudent %d:\n", i + 1);  // Displays student number
 
-        printf("Enter Roll Number: ");
-        scanf("%d", &rollNo);               
+printf("Enter Roll Number: ");  // Asks for roll number
+scanf("%d", &rollNo);  // Reads the student's roll number
 
-        printf("Enter Name: ");
-        scanf("%49s", name);                
+printf("Enter Name: ");  // Asks for student name
+scanf("%s", name);  // Reads the student's name
 
-        printf("Enter Marks: ");
-        scanf("%f", &marks);               
+printf("Enter Marks: ");  // Asks for student marks
+scanf("%f", &marks);  // Reads marks in float format
 
-        fprintf(file, "Roll: %d | Name: %s | Marks: %.2f\n", rollNo, name, marks);
-    }
+// Writes each student's record into the file on a new line
+fprintf(file, "Roll: %d | Name: %s | Marks: %.2f\n", rollNo, name, marks);
+}
 
-    fclose(file);
+fclose(file);  // Closes the file after writing all records
 
-    printf("\nAll 3 records successfully written to 'class_records.txt'!\n\n");
+printf("\nAll 3 records successfully written to 'class_records.txt'!\n\n");
+// Displays a success message after writing the records
 
-    file = fopen("class_records.txt", "r");
+// --- STEP 2: READ ALL RECORDS BACK FROM THE FILE ---
 
-    if (file == NULL) {
-        printf("Error opening file for reading!\n");
-        return 1;
-    }
+file = fopen("class_records.txt", "r");
+// Reopens the file in read mode ("r")
 
-    printf("--- Reading Records from class_records.txt ---\n");
+if (file == NULL)  // Checks whether the file opened successfully
+{
+  printf("Error opening file for reading!\n");  // Displays error message
+  return 1;  // Terminates the program if file opening fails
+}
 
-    char buffer[150];   
-  
-    while (fgets(buffer, sizeof(buffer), file) != NULL) {
-        printf("%s", buffer);   
-    }
+printf("--- Reading Records from class_records.txt ---\n");
+// Displays a heading before showing the stored records
 
-    fclose(file);      
+char buffer[150];  // Character array to temporarily store each line
 
-    return 0;          
+// Reads the file line by line until the end of the file (EOF) is reached
+while (fgets(buffer, sizeof(buffer), file) != NULL)
+{
+    printf("%s", buffer);  // Displays the contents of the current line
+}
+
+// Always close the file when finished
+fclose(file);  // Closes the file after reading all records
+
+return 0;  // Indicates successful program execution
 }
